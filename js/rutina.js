@@ -136,8 +136,10 @@ export function resumenDia(f) {
   const log = leerDia(f);
   const series = Object.values(log.series || {}).flat().filter(Boolean).length;
   const sab = log.sab || {};
-  const algo = series > 0 || !!log.hecho || !!log.fin || !!(sab.movilidad || sab.trote || sab.estiramiento) || (sab.core || []).some(Boolean);
-  return { series, completo: !!log.completo || !!log.fin, algo };
+  // "Terminé el día" sin ningún ejercicio hecho (por ejemplo, porque te enfermaste) no cuenta como entrenado
+  const fin = !!log.fin && (log.fin.hechos ?? 1) > 0;
+  const algo = series > 0 || !!log.hecho || fin || !!(sab.movilidad || sab.trote || sab.estiramiento) || (sab.core || []).some(Boolean);
+  return { series, completo: !!log.completo || fin, algo };
 }
 
 // Días seguidos entrenando (los domingos no rompen la racha; hoy sin entrenar todavía tampoco)
