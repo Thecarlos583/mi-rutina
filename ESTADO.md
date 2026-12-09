@@ -18,3 +18,5 @@ Actualizado: 13-nov-2026. Contexto: `%USERPROFILE%\agencia-carlos\AGENTS.md` y `
 
 ## Archivos de referencia
 Prompts en `agencia-carlos\claude\`: `prompt_app_rutina.md`, `prompt_correcciones_mi_rutina.md`, `prompt_semana_b_*.md`, `prompt_rutinas_completas_AB.md` y `prompt_registro_y_pierna_b.md`.
+
+- 9-dic (seguridad 71): .gitignore ampliado. Informe: Paginas_webs/docs/seguridad.md.
